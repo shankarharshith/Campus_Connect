@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Items - Campus Connect</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <h1><a href="/">Campus Connect</a></h1>
+        </div>
+        <nav class="top-nav">
+            <button id="theme-toggle">☀️</button>
+            <a href="/dashboard" class="btn-login">Dashboard</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>All Lost & Found Items</h2>
+
+        <section id="requests-section">
+            <div id="requests-container">
+                <% if (items && items.length> 0) { %>
+                    <% items.forEach(item=> { %>
+                        <div class="request-card <%= item.status === 'found' ? 'found' : '' %>">
+                            <div>
+                                <h3>
+                                    <%= item.status==='lost' ? '🔴 Lost' : '🟢 Found' %>: <%= item.name %>
+                                </h3>
+                                <p><strong>Category:</strong>
+                                    <%= item.category %>
+                                </p>
+                                <p><strong>Location:</strong>
+                                    <%= item.location %>
+                                </p>
+                                <p><strong>Date:</strong>
+                                    <%= item.date %>
+                                </p>
+                                <p><strong>Details:</strong>
+                                    <%= item.description %>
+                                </p>
+                            </div>
+                            <!-- <button class="btn-found"><%= item.status === 'lost' ? 'Contact' : 'Claim' %></button> -->
+                            <span
+                                style="padding: 5px 10px; background-color: <%= item.status === 'lost' ? '#ff3b30' : '#34c759' %>; color: white; border-radius: 5px; font-size: 0.8rem;">
+                                <%= item.status.toUpperCase() %>
+                            </span>
+                        </div>
+                        <% }) %>
+                            <% } else { %>
+                                <p>No items reported yet.</p>
+                                <% } %>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/app.js"></script>
+
+</body>
+
+</html>

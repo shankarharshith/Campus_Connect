@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report a Found Item - Campus Connect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1><a href="index.html">Campus Connect</a></h1>
+        </div>
+        <nav class="top-nav">
+            <button id="theme-toggle">☀️</button>
+            <a href="#" class="btn-login">Login / Signup</a>
+        </nav>
+    </header>
+
+    <main>
+        <form id="found-item-form" class="item-form" novalidate>
+            <h2>Report a Found Item</h2>
+            
+            <div class="form-group">
+                <label for="user-name">Your Name:</label>
+                <input type="text" id="user-name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="user-branch">Branch:</label>
+                <input type="text" id="user-branch" placeholder="e.g., CSE, ECE"  required>
+            </div>
+            
+            <div class="form-group">
+                <label for="user-rollno">Roll No:</label>
+                <input type="text" id="user-rollno" required>
+            </div>
+
+            <div class="form-group">
+                <label for="item-found">Item You Found:</label>
+                <input type="text" id="item-found" placeholder="e.g., Black iPhone 13" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="item-photo">Upload a Photo:</label>
+                <input type="file" id="item-photo" accept="image/*" required>
+            </div>
+
+            <div class="form-group">
+                <label for="item-specs">Specifications / Where you found it:</label>
+                <textarea id="item-specs" placeholder="e.g., Found near the main gate. The screen has a small crack." required></textarea>
+            </div>
+
+            <button type="submit" id="submit-btn" disabled>Submit Report</button>
+        </form>
+    </main>
+
+    <script src="found.js"></script>
+</body>
+</html>

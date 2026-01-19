@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Connect - Lost & Found</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Campus Connect</h1>
+        </div>
+        <nav class="top-nav">
+            <button id="theme-toggle">☀️</button>
+            <a href="auth.html" class="btn-login">Login / Signup</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="action-container">
+            <a href="lost.html" class="action-box lost-box">
+                <h2>🔍 I Lost Something</h2>
+                <p>Click here to report a missing item.</p>
+            </a>
+            
+            <a href="found_form.html" class="action-box found-box">
+                <h2>🙌 I Found Something</h2>
+                <p>Click here to report a found item.</p>
+            </a>
+        </div>
+
+        <section id="requests-section">
+            <h2>Recent Lost Item Reports</h2>
+            <div id="requests-container">
+                </div>
+        </section>
+    </main>
+    
+    <footer class="bottom-action">
+        <button class="btn-main">View All Listings</button>
+    </footer>
+
+    <script src="app.js"></script>
+    
+</body>
+</html>

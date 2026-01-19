@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report a Lost Item - Campus Connect</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <h1><a href="/">Campus Connect</a></h1>
+        </div>
+        <nav class="top-nav">
+            <button id="theme-toggle">☀️</button>
+            <a href="/dashboard" class="btn-login">Dashboard</a>
+        </nav>
+    </header>
+
+    <main>
+        <form id="lost-item-form" class="item-form" action="/lost" method="POST" novalidate>
+            <h2>Report a Lost Item</h2>
+
+            <% if (typeof error !=='undefined' ) { %>
+                <p style="color: red;">
+                    <%= error %>
+                </p>
+                <% } %>
+
+                    <div class="form-group">
+                        <label for="user-name">Your Name:</label>
+                        <input type="text" id="user-name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-branch">Branch:</label>
+                        <input type="text" id="user-branch" name="branch" placeholder="e.g., CSE, ECE" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-rollno">Roll No:</label>
+                        <input type="text" id="user-rollno" name="rollno" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lost-place">Place Where Lost:</label>
+                        <input type="text" id="lost-place" name="place" placeholder="e.g., Library, Canteen" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="item-kind">Kind of Item:</label>
+                        <select id="item-kind" name="category" required>
+                            <option value="" disabled selected>-- Select an item type --</option>
+                            <option value="Electronics">Electronics (Phone, Laptop, etc.)</option>
+                            <option value="ID Card">ID Card / Wallet</option>
+                            <option value="Book">Book / Notebook</option>
+                            <option value="Keys">Keys</option>
+                            <option value="Other">Other...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="other-item-group" style="display: none;">
+                        <label for="other-item-name">Please specify the item:</label>
+                        <input type="text" id="other-item-name" name="otherCategory">
+                    </div>
+
+                    <button type="submit" id="submit-btn">Submit Report</button>
+        </form>
+    </main>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/lost.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login or Signup - Campus Connect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1><a href="index.html">Campus Connect</a></h1>
+        </div>
+        <nav class="top-nav">
+            <button id="theme-toggle">☀️</button>
+            <a href="index.html" class="btn-login">Back to Home</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="auth-container">
+            <h2>Welcome!</h2>
+            <p class="intro-text">Please choose an option to continue.</p>
+            
+            <div class="auth-options">
+                <div class="auth-box">
+                    <a href="login.html" class="btn-auth" id="login-btn">Login</a>
+                    <p class="auth-note">Login if an account already exists.</p>
+                </div>
+                
+                <div class="auth-box">
+                    <button class="btn-auth signup" id="signup-btn">Signup</button>
+                    <p class="auth-note">Create an account for new users.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggle = document.getElementById('theme-toggle');
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeToggle.textContent = '🌙';
+            }
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                if (document.body.classList.contains('dark-mode')) {
+                    localStorage.setItem('theme', 'dark');
+                    themeToggle.textContent = '🌙';
+                } else {
+                    localStorage.setItem('theme', 'light');
+                    themeToggle.textContent = '☀️';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

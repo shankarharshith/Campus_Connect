@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Campus Connect</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Campus Connect</h1>
+        </div>
+        <nav class="top-nav">
+            <button id="theme-toggle">☀️</button>
+            <% if (isAuthenticated) { %>
+                <a href="/auth/logout" class="btn-login" style="background-color: #ff3b30;">Logout</a>
+                <% } else { %>
+                    <a href="/auth/login" class="btn-login">Login / Signup</a>
+                    <% } %>
+        </nav>
+    </header>
+
+    <main>
+        <div class="action-container">
+            <a href="/lost" class="action-box lost-box">
+                <h2>🔍 I Lost Something</h2>
+                <p>Click here to report a missing item.</p>
+            </a>
+
+            <a href="/found" class="action-box found-box">
+                <h2>🙌 I Found Something</h2>
+                <p>Click here to report a found item.</p>
+            </a>
+
+            <a href="/items" class="action-box" style="border-top: 5px solid #4a90e2;">
+                <h2>📋 View All Items</h2>
+                <p>Browse all lost and found listings.</p>
+            </a>
+        </div>
+
+        <section id="requests-section">
+            <h2>Recent Lost Item Reports</h2>
+            <div id="requests-container">
+                <% if (recentLostItems && recentLostItems.length> 0) { %>
+                    <% recentLostItems.forEach(item=> { %>
+                        <div class="request-card">
+                            <div>
+                                <h3>
+                                    <%= item.category==='Other' ? 'Item' : item.category %>: <%= item.name %>
+                                </h3>
+                                <p><strong>Location:</strong>
+                                    <%= item.location %>
+                                </p>
+                                <p><strong>Date:</strong>
+                                    <%= item.date %>
+                                </p>
+                                <p><strong>Description:</strong>
+                                    <%= item.description %>
+                                </p>
+                            </div>
+                            <button class="btn-found" style="background-color: #ff3b30;">Lost</button>
+                        </div>
+                        <% }) %>
+                            <% } else { %>
+                                <p>No lost items reported recently.</p>
+                                <% } %>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bottom-action">
+        <a href="/items" class="btn-main"
+            style="padding: 10px 20px; background-color: var(--primary-color); color: white; border-radius: 5px;">View
+            All Listings</a>
+    </footer>
+
+    <script src="/js/app.js"></script>
+
+</body>
+
+</html>

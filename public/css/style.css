@@ -1,0 +1,227 @@
+/* --- CSS Variables for Theming --- */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --card-bg: #f8f9fa;
+    --border-color: #e0e0e0;
+    --primary-color: #4a90e2;
+    --shadow-color: rgba(0,0,0,0.1);
+}
+
+body.dark-mode {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --card-bg: #1e1e1e;
+    --border-color: #333333;
+    --primary-color: #58a6ff;
+    --shadow-color: rgba(0,0,0,0.4);
+}
+
+/* --- General Styles --- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+/* --- Header & Navigation --- */
+header {
+    background-color: var(--card-bg);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px var(--shadow-color);
+    border-bottom: 1px solid var(--border-color);
+}
+header h1 a { color: inherit; }
+.top-nav { display: flex; align-items: center; gap: 15px; }
+
+#theme-toggle {
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.btn-login {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* --- Main Content & Action Boxes --- */
+main {
+    padding: 30px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.action-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+.action-box {
+    flex: 1;
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    text-align: center;
+    color: var(--text-color);
+    transition: transform 0.3s ease;
+}
+.action-box:hover { transform: translateY(-5px); }
+.lost-box { border-top: 5px solid #ff3b30; }
+.found-box { border-top: 5px solid #34c759; }
+
+/* --- Lost Item Form --- */
+.item-form {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: bold; }
+input[type="text"], input[type="email"], input[type="password"], textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    box-sizing: border-box;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    background-color: #34c759;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+button[type="submit"]:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+}
+
+/* --- Displayed Requests Section --- */
+#requests-section {
+    margin-top: 40px;
+}
+.request-card {
+    background-color: var(--card-bg);
+    border-left: 5px solid #ff3b30;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px var(--shadow-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.request-card.found {
+    border-left: 5px solid #34c759;
+}
+.request-card h3 { margin: 0 0 10px; }
+.request-card p { margin: 2px 0; font-size: 0.9rem; opacity: 0.8; }
+.btn-found {
+    background-color: #34c759;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* --- Footer --- */
+.bottom-action { text-align: center; padding: 20px; }
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .action-container { flex-direction: column; }
+    .request-card { flex-direction: column; align-items: flex-start; gap: 15px; }
+}
+/*autentication css (login/singup)*/
+/* --- Authentication Page Styles --- */
+.auth-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    text-align: center;
+}
+
+.auth-options {
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* Space between the login and signup boxes */
+    margin-top: 30px;
+}
+
+.auth-box {
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.btn-auth {
+    display: inline-block;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    transition: background-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.btn-auth.signup {
+    background-color: #34c759; /* A green color for signup */
+}
+
+.btn-auth:hover {
+    opacity: 0.9;
+}
+
+.auth-note {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    opacity: 0.7;
+}
+
+.intro-text {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+/* --- Login Page Specific Styles --- */
+#login-form {
+    max-width: 500px; /* Sets a nice width for the login box */
+    margin: 40px auto; /* Centers the form on the page */
+}
